@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NX TECH | Soluções Digitais, Sites & Tecnologia</title>
+    <meta name="description" content="Coloque sua empresa no topo do Google. Criação de sites profissionais, SEO Local, automação de WhatsApp e consultoria de TI em Hortolândia, Sumaré e região.">
+    
+    <!-- Google Fonts: Inter e Orbitron (para detalhes tecnológicos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração personalizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        nx: {
+                            dark: '#09111e',
+                            slate: '#0f1c2e',
+                            card: '#13233a',
+                            border: '#1e3a5f',
+                            cyan: '#00d2ff',
+                            blue: '#0072ff',
+                            silver: '#cbd5e1'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fundo com padrão sutil de circuitos eletrônicos */
+        body {
+            background-color: #09111e;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(0, 114, 255, 0.1) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10h20v20h20M70 10v30h20M10 70h30v20M60 90V70h30' stroke='%2300d2ff' stroke-opacity='0.05' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%2300d2ff' fill-opacity='0.08'/%3E%3Ccircle cx='50' cy='30' r='2' fill='%2300d2ff' fill-opacity='0.08'/%3E%3Ccircle cx='90' cy='40' r='2' fill='%2300d2ff' fill-opacity='0.08'/%3E%3Ccircle cx='40' cy='90' r='2' fill='%2300d2ff' fill-opacity='0.08'/%3E%3Ccircle cx='90' cy='70' r='2' fill='%2300d2ff' fill-opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        /* Efeito metálico prateado/azul no texto */
+        .text-metallic {
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #00d2ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Borda e brilho de vidro tecnológico */
+        .tech-card {
+            background: linear-gradient(145deg, rgba(19, 35, 58, 0.85) 0%, rgba(11, 22, 38, 0.95) 100%);
+            border: 1px solid rgba(0, 210, 255, 0.18);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            border-color: rgba(0, 210, 255, 0.55);
+            box-shadow: 0 15px 35px -5px rgba(0, 210, 255, 0.18);
+            transform: translateY(-4px);
+        }
+
+        /* Botão Principal Ciano Metálico */
+        .btn-nx-primary {
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            box-shadow: 0 4px 20px rgba(0, 198, 255, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-nx-primary:hover {
+            box-shadow: 0 6px 28px rgba(0, 210, 255, 0.55);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- ==================== HEADER FIXO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#09111e]/90 backdrop-blur-md border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo NX TECH (Emblema Circular SVG + Tipografia) -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <!-- SVG Vetorial reproduzindo o emblema circular NX TECH com seta ascendente -->
+                    <div class="relative w-12 h-12 flex-shrink-0">
+                        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_0_8px_rgba(0,210,255,0.45)] group-hover:scale-105 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="silverRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f1f5f9"/>
+                                    <stop offset="50%" stop-color="#94a3b8"/>
+                                    <stop offset="100%" stop-color="#e2e8f0"/>
+                                </linearGradient>
+                                <linearGradient id="cyanArrow" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0072ff"/>
+                                    <stop offset="100%" stop-color="#00f2fe"/>
+                                </linearGradient>
+                                <radialGradient id="coreBg" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#173254"/>
+                                    <stop offset="100%" stop-color="#081220"/>
+                                </radialGradient>
+                            </defs>
+                            <!-- Aro externo escuro -->
+                            <circle cx="60" cy="60" r="57" fill="#0b1728" stroke="#00d2ff" stroke-width="1.5" stroke-opacity="0.5"/>
+                            <!-- Aro metálico prateado -->
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#silverRing)" stroke-width="7"/>
+                            <!-- Núcleo interno azul profundo -->
+                            <circle cx="60" cy="60" r="43" fill="url(#coreBg)" stroke="#00d2ff" stroke-width="1" stroke-opacity="0.4"/>
+                            <!-- Linhas sutis de circuito no fundo -->
+                            <path d="M35 35 L45 45 M85 85 L75 75 M35 85 L45 75" stroke="#00d2ff" stroke-width="1" stroke-opacity="0.25"/>
+                            <!-- Monograma N em prata -->
+                            <path d="M34 76 V44 L54 68 V44" fill="none" stroke="url(#silverRing)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Traço descendente do X em prata -->
+                            <path d="M62 46 L82 76" fill="none" stroke="url(#silverRing)" stroke-width="6.5" stroke-linecap="round"/>
+                            <!-- Traço ascendente do X formando seta ciano -->
+                            <path d="M52 72 L86 38" fill="none" stroke="url(#cyanArrow)" stroke-width="7" stroke-linecap="round"/>
+                            <path d="M74 37 H87 V50" fill="none" stroke="url(#cyanArrow)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-tech font-bold text-xl tracking-wider text-metallic leading-none">NX TECH</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-cyan-400 font-semibold mt-1">Soluções Digitais</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Por que ter um Site?</a>
+                    <a href="#contato" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors">Contato</a>
+                    <a href="https://wa.me/5519984574832?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NX%20TECH%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-nx-primary px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2">
+                        <span>Orçamento Rápido</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 border border-cyan-500/30 text-cyan-400 hover:bg-slate-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0c1729] border-b border-cyan-500/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400">Início</a>
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400">Serviços</a>
+            <a href="#diferenciais" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400">Por que ter um Site?</a>
+            <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-400">Contato</a>
+            <div class="pt-2">
+                <a href="https://wa.me/5519984574832?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NX%20TECH%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-nx-primary w-full py-3.5 rounded-xl text-center font-semibold text-white block">
+                    Chamar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SEÇÃO HERO ==================== -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+        <!-- Efeito de brilho de fundo -->
+        <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span>Tecnologia & Inovação para Negócios Locais</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Coloque sua empresa no <span class="text-metallic">topo do Google</span> e conquiste clientes todos os dias.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Não deixe seus clientes fecharem negócio com o concorrente. A <strong class="text-white">NX TECH</strong> cria sites profissionais, rápidos e otimizados para buscas locais que transformam visitantes em vendas reais no seu WhatsApp.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/5519984574832?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NX%20TECH%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-nx-primary w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-3">
+                            <!-- Ícone WhatsApp SVG -->
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.305A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                            <span>Falar no WhatsApp Agora</span>
+                        </a>
+                        <a href="#servicos" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-slate-200 bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500/40 transition-all text-center">
+                            Conhecer Soluções
+                        </a>
+                    </div>
+
+                    <!-- Selos rápidos de confiança -->
+                    <div class="mt-10 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="font-tech text-xl sm:text-2xl font-bold text-cyan-400">100%</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Responsivo (Celular e PC)</p>
+                        </div>
+                        <div>
+                            <p class="font-tech text-xl sm:text-2xl font-bold text-cyan-400">SSL</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Segurança e Cadeado Ativo</p>
+                        </div>
+                        <div>
+                            <p class="font-tech text-xl sm:text-2xl font-bold text-cyan-400">24/7</p>
+                            <p class="text-xs sm:text-sm text-slate-400">Vitrine Online Sem Pausas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual: Emblema Monumental NX TECH -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 animate-float flex items-center justify-center">
+                        <!-- Anéis orbitais animados -->
+                        <div class="absolute inset-0 rounded-full border border-cyan-500/20 animate-pulse-slow"></div>
+                        <div class="absolute inset-4 rounded-full border border-dashed border-cyan-400/25"></div>
+                        
+                        <!-- Emblema SVG em Alta Definição -->
+                        <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-[0_0_35px_rgba(0,210,255,0.35)]" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="heroSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="40%" stop-color="#cbd5e1"/>
+                                    <stop offset="70%" stop-color="#64748b"/>
+                                    <stop offset="100%" stop-color="#f8fafc"/>
+                                </linearGradient>
+                                <linearGradient id="heroCyan" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0066ff"/>
+                                    <stop offset="50%" stop-color="#00c6ff"/>
+                                    <stop offset="100%" stop-color="#7ef9ff"/>
+                                </linearGradient>
+                                <radialGradient id="heroCore" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#1b3b66"/>
+                                    <stop offset="70%" stop-color="#0c1c33"/>
+                                    <stop offset="100%" stop-color="#060e1a"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Borda externa azul-marinho com brilho -->
+                            <circle cx="150" cy="150" r="138" fill="#091526" stroke="#00d2ff" stroke-width="2" stroke-opacity="0.6"/>
+                            
+                            <!-- Anel Prateado Principal -->
+                            <circle cx="150" cy="150" r="118" fill="none" stroke="url(#heroSilver)" stroke-width="22"/>
+                            
+                            <!-- Textos curvados no anel superior e inferior -->
+                            <path id="topArc" d="M 55,150 A 95,95 0 1,1 245,150" fill="none"/>
+                            <path id="bottomArc" d="M 48,155 A 102,102 0 0,0 252,155" fill="none"/>
+                            
+                            <text fill="#091526" font-family="Orbitron, sans-serif" font-weight="800" font-size="16" letter-spacing="4">
+                                <textPath href="#topArc" startOffset="50%" text-anchor="middle">NX TECH</textPath>
+                            </text>
+                            <text fill="#091526" font-family="Inter, sans-serif" font-weight="800" font-size="11.5" letter-spacing="2.2">
+                                <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">SOLUÇÕES DIGITAIS</textPath>
+                            </text>
+
+                            <!-- Núcleo interno com circuitos -->
+                            <circle cx="150" cy="150" r="102" fill="url(#heroCore)" stroke="#00d2ff" stroke-width="2" stroke-opacity="0.5"/>
+                            
+                            <!-- Trilhas de circuito interno -->
+                            <g stroke="#00d2ff" stroke-width="1.5" stroke-opacity="0.22" fill="none">
+                                <path d="M150 52 V75 L135 90"/>
+                                <path d="M150 248 V225 L165 210"/>
+                                <path d="M55 150 H80 L95 135"/>
+                                <path d="M245 150 H220 L205 165"/>
+                                <circle cx="135" cy="90" r="3" fill="#00d2ff"/>
+                                <circle cx="165" cy="210" r="3" fill="#00d2ff"/>
+                                <circle cx="95" cy="135" r="3" fill="#00d2ff"/>
+                                <circle cx="205" cy="165" r="3" fill="#00d2ff"/>
+                            </g>
+
+                            <!-- Monograma Central "N" Prateado -->
+                            <path d="M88 188 V112 L138 172 V112" fill="none" stroke="url(#heroSilver)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                            
+                            <!-- Traço descendente do "X" Prateado -->
+                            <path d="M155 118 L205 188" fill="none" stroke="url(#heroSilver)" stroke-width="14" stroke-linecap="round"/>
+                            
+                            <!-- Traço ascendente do "X" formando Seta Ciano Neon -->
+                            <path d="M132 178 L215 96" fill="none" stroke="url(#heroCyan)" stroke-width="15" stroke-linecap="round"/>
+                            <path d="M186 94 H217 V125" fill="none" stroke="url(#heroCyan)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO DE SERVIÇOS ==================== -->
+    <section id="servicos" class="py-20 bg-[#0b1526]/80 border-y border-cyan-500/15 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-tech text-xs uppercase tracking-[0.25em] font-bold">O que fazemos</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Nossas Soluções Tecnológicas</h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Estruturamos a presença digital e a base tecnológica do seu negócio para gerar mais autoridade, agilidade e clientes na sua região.
+                </p>
+            </div>
+
+            <!-- Grid de 4 Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Criação de Sites -->
+                <div class="tech-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Criação de Sites Profissionais</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Páginas modernas, ultra rápidas e 100% adaptadas para celulares. Inclui domínio próprio, certificado de segurança SSL e design focado em conversão.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-cyan-400 font-semibold">
+                        <span>Responsivo & Seguro</span>
+                        <span>SSL Incluso</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: SEO Local / Google -->
+                <div class="tech-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Posicionamento no Google (SEO Local)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Otimização estratégica do Perfil da Empresa no Google e Google Maps para que sua empresa apareça na frente quando clientes da sua cidade pesquisarem.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-cyan-400 font-semibold">
+                        <span>Google Maps & Busca</span>
+                        <span>Destaque Local</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Automação & Atendimento -->
+                <div class="tech-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Automação & Atendimento Inteligente</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Integração direta com WhatsApp com mensagens prontas, páginas de links profissionais (Link na Bio) e formulários inteligentes que agilizam o fechamento.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-cyan-400 font-semibold">
+                        <span>WhatsApp Direto</span>
+                        <span>Alta Conversão</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Suporte & Consultoria de TI -->
+                <div class="tech-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-400 mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Suporte & Consultoria de TI</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Manutenção preventiva e corretiva de computadores, configuração de redes locais, rotinas de backup em nuvem e estruturação tecnológica para comércios.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-cyan-400 font-semibold">
+                        <span>Infraestrutura & Redes</span>
+                        <span>Suporte Ágil</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: POR QUE TER UM SITE NO GOOGLE? ==================== -->
+    <section id="diferenciais" class="py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-tech text-xs uppercase tracking-[0.25em] font-bold">Vantagem Competitiva</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Por que ter um site próprio muda o jogo no Google?</h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Quando alguém procura pelo seu serviço na região, o Google dá preferência para empresas que possuem um site vinculado ao perfil. Veja como sua empresa ganha destaque:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Lado Esquerdo: Simulação Visual do Resultado do Google -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl bg-[#0e1a2d] border-2 border-cyan-500/40 p-4 sm:p-6 shadow-[0_0_40px_rgba(0,210,255,0.12)]">
+                        <!-- Barra de Navegador Simulada -->
+                        <div class="flex items-center gap-2 pb-4 mb-4 border-b border-slate-800">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            <div class="ml-3 flex-1 bg-slate-900/90 border border-slate-700 rounded-full px-4 py-1.5 flex items-center justify-between text-xs text-slate-300">
+                                <span>🔍 seu serviço perto de mim</span>
+                                <span class="text-cyan-400 font-semibold">Google</span>
+                            </div>
+                        </div>
+
+                        <!-- Lista de Resultados Locais -->
+                        <div class="space-y-3">
+                            
+                            <!-- Resultado 1: SUA EMPRESA (Com Site e Destaque) -->
+                            <div class="rounded-xl bg-gradient-to-r from-cyan-950/90 to-slate-900 border-2 border-cyan-400 p-4 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bg-cyan-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-bl-lg uppercase tracking-wider">
+                                    1º Lugar • Destaque
+                                </div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center">A</span>
+                                            <h4 class="font-bold text-white text-base sm:text-lg">SUA EMPRESA</h4>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 text-xs text-amber-400 mt-1">
+                                            <span>4.9 ★★★★★</span>
+                                            <span class="text-slate-400">(120 avaliações)</span>
+                                        </div>
+                                        <p class="text-xs text-emerald-400 font-medium mt-1">● Aberto agora • Atendimento na região</p>
+                                    </div>
+                                    
+                                    <!-- Botões de Ação do Google (Com Botão SITE brilhando) -->
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <div class="px-3.5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold text-xs flex flex-col items-center justify-center shadow-[0_0_15px_rgba(0,210,255,0.6)] animate-pulse-slow">
+                                            <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                            <span>SITE</span>
+                                        </div>
+                                        <div class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 font-medium text-xs flex flex-col items-center justify-center">
+                                            <svg class="w-4 h-4 mb-0.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                                            <span>Rotas</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Resultado 2: Concorrente sem site -->
+                            <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-4 opacity-70">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 font-bold text-xs flex items-center justify-center">B</span>
+                                            <h4 class="font-semibold text-slate-300 text-sm">Concorrente Local 1</h4>
+                                        </div>
+                                        <p class="text-xs text-slate-500 mt-1">4.8 ★★★★★ (45) • Sem botão de site</p>
+                                    </div>
+                                    <span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 text-slate-500 border border-slate-700">Sem Site</span>
+                                </div>
+                            </div>
+
+                            <!-- Resultado 3: Concorrente sem site -->
+                            <div class="rounded-xl bg-slate-900/40 border border-slate-800/80 p-4 opacity-50">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 font-bold text-xs flex items-center justify-center">C</span>
+                                            <h4 class="font-semibold text-slate-400 text-sm">Concorrente Local 2</h4>
+                                        </div>
+                                        <p class="text-xs text-slate-600 mt-1">4.6 ★★★★☆ (18) • Apenas telefone</p>
+                                    </div>
+                                    <span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800/60 text-slate-600">Sem Site</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Direito: 3 Pilares de Benefícios -->
+                <div class="lg:col-span-6 space-y-6">
+                    
+                    <div class="tech-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0 font-tech font-bold text-lg">
+                            01
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">Credibilidade e Autoridade Instantânea</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Um domínio próprio (<span class="text-cyan-300">suaempresa.com.br</span>) com certificado de segurança transmite profissionalismo imediato e faz o cliente confiar na sua marca antes mesmo do primeiro contato.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0 font-tech font-bold text-lg">
+                            02
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">Mais Relevância nas Buscas Locais</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                O algoritmo do Google cruza as informações do seu site com a ficha do Google Maps, confirmando seus serviços e impulsionando sua empresa para o topo das pesquisas da cidade.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-6 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0 font-tech font-bold text-lg">
+                            03
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">Independência de Redes Sociais</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Diferente do Instagram, onde o alcance cai e algoritmos mudam toda semana, o seu site é uma propriedade digital sua, funcionando 24 horas por dia com botão direto para o seu WhatsApp.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO DE CONTATO E ORÇAMENTO RÁPIDO ==================== -->
+    <section id="contato" class="py-20 bg-[#0b1526]/90 border-t border-cyan-500/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Coluna de Informações Diretas -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-cyan-400 font-tech text-xs uppercase tracking-[0.25em] font-bold">Fale Conosco</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Pronto para posicionar sua empresa no futuro?</h2>
+                        <p class="text-slate-400 text-base leading-relaxed">
+                            Solicite um orçamento sem compromisso. Analisamos como sua empresa aparece hoje no Google e apresentamos a melhor solução tecnológica para o seu negócio.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Card WhatsApp -->
+                        <a href="https://wa.me/5519984574832?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NX%20TECH%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="tech-card rounded-2xl p-4 flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.305A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">WhatsApp Comercial</p>
+                                <p class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-400 transition-colors">(19) 98457-4832</p>
+                            </div>
+                        </a>
+
+                        <!-- Card E-mail -->
+                        <a href="mailto:guilherm.men@hotmail.com" class="tech-card rounded-2xl p-4 flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">E-mail</p>
+                                <p class="text-sm sm:text-base font-bold text-white truncate group-hover:text-cyan-400 transition-colors">guilherm.men@hotmail.com</p>
+                            </div>
+                        </a>
+
+                        <!-- Card Região de Atendimento -->
+                        <div class="tech-card rounded-2xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-400 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Área de Atendimento</p>
+                                <p class="text-sm sm:text-base font-bold text-white">Hortolândia, Sumaré e Região</p>
+                                <p class="text-xs text-cyan-400">Atendimento presencial e 100% online</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna do Formulário Interativo para WhatsApp -->
+                <div class="lg:col-span-7">
+                    <div class="tech-card rounded-3xl p-6 sm:p-10 border border-cyan-500/30">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">Orçamento Rápido</h3>
+                                <p class="text-sm text-slate-400 mt-1">Preencha os dados abaixo para iniciar o atendimento direto no WhatsApp.</p>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                                Resposta Rápida
+                            </span>
+                        </div>
+
+                        <!-- Caixa de Feedback Customizada (Substitui alert()) -->
+                        <div id="form-feedback" class="hidden mb-5 p-4 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-sm"></div>
+
+                        <form id="whatsapp-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Seu Nome *</label>
+                                    <input type="text" id="nome" name="nome" required placeholder="Ex: João Silva"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-[#09111e] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Nome da Empresa *</label>
+                                    <input type="text" id="empresa" name="empresa" required placeholder="Ex: Auto Center Silva"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-[#09111e] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="servico" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Serviço de Interesse</label>
+                                <select id="servico" name="servico"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-[#09111e] border border-slate-700 text-white focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors">
+                                    <option value="Criação de Site Profissional">Criação de Site Profissional</option>
+                                    <option value="Posicionamento no Google / SEO Local">Posicionamento no Google / SEO Local</option>
+                                    <option value="Automação & Atendimento Inteligente (WhatsApp / Link na Bio)">Automação & Atendimento Inteligente</option>
+                                    <option value="Suporte & Consultoria de TI">Suporte & Consultoria de TI</option>
+                                    <option value="Pacote Completo (Site + Google Maps)">Pacote Completo (Site + Google Maps)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Detalhes do Projeto ou Dúvida</label>
+                                <textarea id="mensagem" name="mensagem" rows="3" placeholder="Conte brevemente sobre o seu negócio ou o que você precisa..."
+                                    class="w-full px-4 py-3.5 rounded-xl bg-[#09111e] border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-nx-primary w-full py-4 px-6 rounded-2xl font-bold text-white text-base flex items-center justify-center gap-3 cursor-pointer">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.305A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                                <span>Enviar Solicitação pelo WhatsApp</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="bg-[#060c16] border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-cyan-500/10 border border-cyan-400/40 flex items-center justify-center font-tech font-bold text-xs text-cyan-400">
+                    NX
+                </div>
+                <div>
+                    <span class="font-tech font-bold text-sm text-white tracking-wider">NX TECH</span>
+                    <span class="text-xs text-slate-500 block">Soluções Digitais • Tecnologia & Inovação</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                &copy; <span id="current-year"></span> NX TECH. Todos os direitos reservados.<br class="sm:hidden"> Hortolândia, Sumaré e Região - SP.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE DO WHATSAPP ==================== -->
+    <a href="https://wa.me/5519984574832?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NX%20TECH%20e%20gostaria%20de%20um%20or%C3%A7amento." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Falar com a NX TECH no WhatsApp"
+       class="fixed bottom-6 right-6 z-50 group flex items-center gap-3">
+        <!-- Tooltip flutuante -->
+        <span class="hidden sm:block px-3.5 py-2 rounded-xl bg-slate-900/95 border border-cyan-500/30 text-white text-xs font-semibold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+            Orçamento via WhatsApp
+        </span>
+        <!-- Botão Circular -->
+        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-emerald-600 to-emerald-400 text-white flex items-center justify-center shadow-[0_6px_25px_rgba(16,185,129,0.45)] hover:scale-110 transition-transform duration-300">
+            <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-25"></span>
+            <svg class="w-8 h-8 fill-current relative z-10" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.305A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+        </div>
+    </a>
+
+    <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Atualiza o ano no rodapé automaticamente
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // Controle do Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMenu);
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // Formulário de Orçamento Rápido -> Redirecionamento para WhatsApp
+            const whatsappForm = document.getElementById('whatsapp-form');
+            const feedbackBox = document.getElementById('form-feedback');
+
+            if (whatsappForm) {
+                whatsappForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    try {
+                        const nome = document.getElementById('nome').value.trim();
+                        const empresa = document.getElementById('empresa').value.trim();
+                        const servico = document.getElementById('servico').value;
+                        const mensagem = document.getElementById('mensagem').value.trim();
+
+                        // Validação simples com caixa de aviso visual (sem alert)
+                        if (!nome || !empresa) {
+                            feedbackBox.textContent = 'Por favor, preencha seu nome e o nome da sua empresa para montarmos seu atendimento.';
+                            feedbackBox.classList.remove('hidden');
+                            return;
+                        }
+
+                        feedbackBox.classList.add('hidden');
+
+                        // Montagem da mensagem formatada para o WhatsApp
+                        let textoWhatsApp = `Olá! Vim pelo site da *NX TECH* e gostaria de solicitar um orçamento.\n\n`;
+                        textoWhatsApp += `*Nome:* ${nome}\n`;
+                        textoWhatsApp += `*Empresa:* ${empresa}\n`;
+                        textoWhatsApp += `*Interesse:* ${servico}\n`;
+                        
+                        if (mensagem) {
+                            textoWhatsApp += `*Detalhes:* ${mensagem}\n`;
+                        }
+
+                        const numeroDestino = '5519984574832';
+                        const urlWhatsApp = `https://wa.me/${numeroDestino}?text=${encodeURIComponent(textoWhatsApp)}`;
+
+                        // Abre o WhatsApp em nova aba
+                        window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+                    } catch (err) {
+                        feedbackBox.textContent = 'Não foi possível abrir o WhatsApp automaticamente. Clique no botão verde no canto da tela para falar conosco.';
+                        feedbackBox.classList.remove('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
